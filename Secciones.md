@@ -1,3 +1,0 @@
-*[Modulo] ()
-*[Char device] ()
-*[CLI] ()

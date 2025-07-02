@@ -1,7 +1,7 @@
 
 # Funcionamiento general del Módulo
 
-El modulo presentado sigue la estructura estándar de los módulos del kernel de Linux y define dos funciones principales, una función de inicialización del modulo y otra de limpieza del modulo. EStas funciones son registradas en el kernel mediante las macros 'module_init' y 'module_exit' que determinan el comportamiento del sistema al cargar o descargar el módulo. 
+Este sigue la estructura estándar de los módulos del kernel de Linux y define dos funciones principales, una función de inicialización del modulo y otra de limpieza del modulo. EStas funciones son registradas en el kernel mediante las macros 'module_init' y 'module_exit' que determinan el comportamiento del sistema al cargar o descargar el módulo. 
 
 ## Función de inicialización 
 EStá función es llamada automáticamente por el kernel cuando el módulo es cargado en el sistema utilizando el comando `insmod`.

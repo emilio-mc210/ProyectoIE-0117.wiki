@@ -14,7 +14,17 @@ Para poder descargarlo y más información: [vrg](https://github.com/rdentato/vr
 
 El código `cli.c` es un programa de userspace que permite interacciones entre el char device creado con el módulo del kernel y el usuario. Es muy útil porque se evita el uso de comandos como `cat` y `echo` junto a operadores de redirección.
 
-especifique. Para poder especificar el uso de una 
+Además, se da el uso de las funciones `open()`,`read()`,`write()`y`close()` que son llamadas del sistema e interactuan directamente con el kernel. En este caso funcionan para realizar acciones con el char device y se definen en el código que crea el dispositivo (`chardev.c`) como se muestra a continuación:
+
+```c
+ssize_t dev_read(struct file *filep, char *buffer, size_t len, loff_t *offset);
+ssize_t dev_write(struct file *filep, const char *buffer, size_t len, loff_t *offset);
+int dev_open(struct inode *inode, struct file *filep);
+int dev_release(struct inode *inode, struct file *filep);
+```
+Se pueden utilizar nombres propios de las funciones como `dev_read` o `dev_release` porque se utiliza el struct file_operations, que decide cual función se va a llamar dependiendo de la operación que se quiere realizar con el dispositivo. Para cualquier acción, se debe abrir el dispositivo y se debe hacer uso de un file descriptor (variable `fd`) que muestra si se logró abrir o no. Igualmente, cuando se realiza cualquier acción, es necesario cerrar el dispositivo para no provocar algún comportamiento inesperado con `close()`.
+
+En el caso de leer el buffer, se debe usar `read()`, dejar espacio para el carácter nulo y comprobar si se quiere leer todo el buffer o solo la última entrada (depende del parámetro `last_only`). Para escribir una entrada se necesita asignar memoria dinámica dependiendo del largo del mensaje y se usa `write()`. Para limpiar el buffer también se utiliza `write()` porque en el dispositivo se configuró para detectar "CLEAR" como una opción especial que libera todas las entradas. Finalmente, para contar las entradas que posee el dispositivo se debe leer por completo y buscar la cantidad de saltos de línea `\n`, por lo que se emplea `strtok()` para separar la cadena de caracteres con todas las entradas.
 
 # Formas de uso
 ### Flags

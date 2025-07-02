@@ -40,28 +40,28 @@ El programa solo acepta `1` argumento posicional opcional y que es el texto que 
 
 # Ejemplos de ejecución
 ```console
-emc@emc-VirtualBox:~/ProyectoIE-0117$ ./cli Hola
+usr@usr-VirtualBox:~/ProyectoIE-0117$ ./cli Hola
 Escribiendo: Hola
-emc@emc-VirtualBox:~/ProyectoIE-0117$ ./cli Hola2 -r
+usr@usr-VirtualBox:~/ProyectoIE-0117$ ./cli Hola2 -r
 Escribiendo: Hola2
 Leyendo dispositivo:
 Hola
 Hola2
 
-emc@emc-VirtualBox:~/ProyectoIE-0117$ ./cli --count
+usr@usr-VirtualBox:~/ProyectoIE-0117$ ./cli --count
 Número de entradas: 2
 
-emc@emc-VirtualBox:~/ProyectoIE-0117$ ./cli -l
+usr@usr-VirtualBox:~/ProyectoIE-0117$ ./cli -l
 Ultimo mensaje:
 Hola2
 
-emc@emc-VirtualBox:~/kernel/ProyectoIE-0117$ ./cli --clean
+usr@usr-VirtualBox:~/ProyectoIE-0117$ ./cli --clean
 Limpiando buffer
 
-emc@emc-VirtualBox:~/kernel/ProyectoIE-0117$ ./cli -r
+usr@usr-VirtualBox:~/ProyectoIE-0117$ ./cli -r
 Leyendo dispositivo:
 
-emc@emc-VirtualBox:~/kernel/ProyectoIE-0117$ ./cli -h
+usr@usr-VirtualBox:~/ProyectoIE-0117$ ./cli -h
 USAGE:
   cli [OPTION] [message] ...
   Prueba de CLI v0.1

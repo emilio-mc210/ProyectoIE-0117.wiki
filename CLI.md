@@ -24,7 +24,7 @@ int dev_release(struct inode *inode, struct file *filep);
 ```
 Se pueden utilizar nombres propios de las funciones como `dev_read` o `dev_release` porque se utiliza el struct file_operations, que decide cual función se va a llamar dependiendo de la operación que se quiere realizar con el dispositivo. Para cualquier acción, se debe abrir el dispositivo y se debe hacer uso de un file descriptor (variable `fd`) que muestra si se logró abrir o no. Igualmente, cuando se realiza cualquier acción, es necesario cerrar el dispositivo para no provocar algún comportamiento inesperado con `close()`.
 
-En el caso de leer el buffer, se debe usar `read()`, dejar espacio para el carácter nulo y comprobar si se quiere leer todo el buffer o solo la última entrada (depende del parámetro `last_only`). Para escribir una entrada se necesita asignar memoria dinámica dependiendo del largo del mensaje y se usa `write()`. Para limpiar el buffer también se utiliza `write()` porque en el dispositivo se configuró para detectar "CLEAR" como una opción especial que libera todas las entradas. Finalmente, para contar las entradas que posee el dispositivo se debe leer por completo y buscar la cantidad de saltos de línea `\n`, por lo que se emplea `strtok()` para separar la cadena de caracteres con todas las entradas.
+En el caso de leer el buffer, se debe usar `read()`, dejar espacio para el carácter nulo y comprobar si se quiere leer todo el buffer o solo la última entrada (depende del parámetro `last_only`) para después imprimir lo obtenido. Para escribir una entrada se necesita asignar memoria dinámica dependiendo del largo del mensaje (dejando espacio para `\0`) y se usa `write()` para escribir esta entrada. Para limpiar el buffer también se utiliza `write()` porque en el dispositivo se configuró para detectar "CLEAR" como una opción especial que libera todas las entradas. Finalmente, para contar las entradas que posee el dispositivo se debe leer por completo y buscar la cantidad de saltos de línea `\n`, por lo que se emplea `strtok()` para separar la cadena de caracteres con todas las entradas.
 
 # Formas de uso
 ### Flags
@@ -36,7 +36,7 @@ El programa tiene la opción de utilizar las siguientes flags:
 * `--clear` Limpia las entradas del char device.
 
 ### Argumentos posicionales
-El programa solo acepta `1` argumento posicional opcional y que es el texto que se desea escribir en el dispositivo de caracteres.
+El programa solo acepta `1` argumento posicional opcional y que es el texto que se desea escribir en el dispositivo de caracteres, por lo que se pueden emplear flags y escribir en el buffer al mismo tiempo.
 
 # Ejemplos de ejecución
 ```

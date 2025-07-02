@@ -17,6 +17,17 @@ Los componentes de la estructura del buffer son:
 
 ## Operaciones en el Dispositivo 
 Las operaciones de entrada y salida sobre un char devide son gestionadas mediante la estructura `struct file_operations`, la cual define cómo responder a acciones como abrir, leer, escribir o cerrar el dispositivo. 
+
+```c
+static struct file operations fops = {
+ .open = dev_open,
+ .release = dev_release,
+ .read = dev_read,
+ .write = dev_write
+};
+```
+Cada campo de la estructura apunta a una función implementada por el módulo, se invoca automaticamente cuando el usuario realiza una operación equivalente sobre el archivo. Entonces, con esta estructura, el sistema sabe como responder a llamadas como `open()`, `read()`, `write()` y `close()`.
+### Apertura del dispositivo
 ## Limpieza del Dispositivo
 Cuando se busca eliminar el módulo del kernel, se llama a la funcion `cleanup_chardev()`, la cual libera toda la memoria dinámica utilizada por el buffer, destruye la entrada de dispotivio `/dev/`, se elimia la clase del sistema y se desregistra el número mayor que se había asignado en un inicio. 
 

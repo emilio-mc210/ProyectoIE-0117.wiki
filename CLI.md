@@ -33,19 +33,47 @@ El programa tiene la opción de utilizar las siguientes flags:
 * `-l` Muestra el último mensaje del char device.
 * `-r` Lee el char device, imprime todas las entradas.
 * `--count` Cuenta la cantidad de entradas en el char device.
-* `--clear` Limpia las entradas del char device.
+* `--clean` Limpia las entradas del char device.
 
 ### Argumentos posicionales
 El programa solo acepta `1` argumento posicional opcional y que es el texto que se desea escribir en el dispositivo de caracteres, por lo que se pueden emplear flags y escribir en el buffer al mismo tiempo.
 
 # Ejemplos de ejecución
-```
-./cli Hola
-./cli Hola2 -r
-***
-
+```console
+emc@emc-VirtualBox:~/ProyectoIE-0117$ ./cli Hola
+Escribiendo: Hola
+emc@emc-VirtualBox:~/ProyectoIE-0117$ ./cli Hola2 -r
+Escribiendo: Hola2
+Leyendo dispositivo:
 Hola
 Hola2
-./cli --count
-2
+
+emc@emc-VirtualBox:~/ProyectoIE-0117$ ./cli --count
+Número de entradas: 2
+
+emc@emc-VirtualBox:~/ProyectoIE-0117$ ./cli -l
+Ultimo mensaje:
+Hola2
+
+emc@emc-VirtualBox:~/kernel/ProyectoIE-0117$ ./cli --clean
+Limpiando buffer
+
+emc@emc-VirtualBox:~/kernel/ProyectoIE-0117$ ./cli -r
+Leyendo dispositivo:
+
+emc@emc-VirtualBox:~/kernel/ProyectoIE-0117$ ./cli -h
+USAGE:
+  cli [OPTION] [message] ...
+  Prueba de CLI v0.1
+
+ARGUMENTS:
+  [message]	El mensaje a escribir en el buffer
+
+OPTION:
+  -h       	Desplegar ayuda
+  -l       	Mostrar ultimo mensaje
+  --clean  	Limpiar el buffer
+  -r       	Leer el char device
+  --count  	Contar las entradas del device
+
 ```

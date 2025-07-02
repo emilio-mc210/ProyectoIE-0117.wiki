@@ -1,16 +1,24 @@
 # Biblioteca `vrg`
-Se debe descargar el archivo vrg.h de https://github.com/rdentato/vrg y colocarse en el directorio src/ para poder compilar.
+
+Se escogió el uso de la biblioteca `vrg` porque facilita la implementación de flags y argumentos posicionales en el programa. 
+
+En la función `main` del programa se debe utilizar `vrgcli()`, la cual obtiene las diferentes opciones ingresadas por el usuario (ya sean banderas o argumentos) y dentro de esta se utiliza `vrgarg()` que permite definir lo que se va a hacer con cada opción.
+
+### Instalación
+
+Se debe incluir el archivo header `vrg.h` en el código del proyecto.
+
+Para poder descargarlo y más información: [vrg](https://github.com/rdentato/vrg?tab=readme-ov-file)
 
 # Descripción del programa
 
-El código `cli.c` es un programa de userspace que permite interacciones entre el char device creado con el módulo del kernel y el usuario. Es muy útil porque se evita el uso de comandos como `cat` y `echo`.
+El código `cli.c` es un programa de userspace que permite interacciones entre el char device creado con el módulo del kernel y el usuario. Es muy útil porque se evita el uso de comandos como `cat` y `echo` junto a operadores de redirección.
 
-Se utiliza la biblioteca `vrg` porque facilita la implementación de flags y argumentos posicionales. En el `main` del programa se utiliza la función `nombre de funcion`, la cual permite "buscar" y dentro de esta se utiliza `la otra funcion` que permite "atrapar" los argumentos o banderas, según se especifique. Para poder especificar el uso de una 
+especifique. Para poder especificar el uso de una 
 
 # Formas de uso
 ### Flags
 El programa tiene la opción de utilizar las siguientes flags:
-
 * `-h` Muestra ayuda de como utilizar el programa.
 * `-l` Muestra el último mensaje del char device.
 * `-r` Lee el char device, imprime todas las entradas.
@@ -18,8 +26,7 @@ El programa tiene la opción de utilizar las siguientes flags:
 * `--clear` Limpia las entradas del char device.
 
 ### Argumentos posicionales
-* agregar un argumento es querer que eso se escriba en el char device.
-
+El programa solo acepta `1` argumento posicional opcional y que es el texto que se desea escribir en el dispositivo de caracteres.
 
 # Ejemplos de ejecución
 ```

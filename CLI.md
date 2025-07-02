@@ -6,7 +6,7 @@ En la función `main` del programa se debe utilizar `vrgcli()`, la cual obtiene 
 
 ### Instalación
 
-Se debe incluir el archivo header `vrg.h` en el código del proyecto.
+Se debe incluir el archivo header `vrg.h` en el directorio `src/` del proyecto.
 
 Para poder descargarlo y más información: [vrg](https://github.com/rdentato/vrg?tab=readme-ov-file)
 

@@ -2,6 +2,11 @@
 
 Este proyecto implementa un **módulo del kernel de Linux** que registra un **dispositivo de caracteres (char device)** y un **programa en espacio de usuario** que interactúa con él mediante operaciones estándar como lectura, escritura.
 
+**Para más información:**
+* [Modulo](https://github.com/emilio-mc210/ProyectoIE-0117/wiki/M%C3%B3dulo)
+* [Char device](https://github.com/emilio-mc210/ProyectoIE-0117/wiki/Char-device)
+* [Programa de userspace](https://github.com/emilio-mc210/ProyectoIE-0117/wiki/CLI)
+
 ## Estructura del proyecto
 
 ├── Makefile  

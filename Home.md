@@ -29,4 +29,10 @@ Este proyecto implementa un **módulo del kernel de Linux** que registra un **di
 Este proyecto es solo para propósitos educativos. Ejecutar código en el espacio del kernel puede comprometer la estabilidad del sistema.
 Asegúrese de remover el módulo correctamente para evitar efectos indeseados.
 
-Se recomienda el uso de una máquina virtual para la ejecución del código del repositorio.
+Se recomienda el uso de una máquina virtual para la ejecución del código del repositorio. 
+
+# Referencias 
+[1] “The Linux Kernel Module Programming Guide”. GitHub Pages. [En línea]. Disponible: https://sysprog21.github.io/lkmpg/ 
+[2] Linux kernel source code (v6.11). [En línea]. Disponible en: https://elixir.bootlin.com/linux/v6.11/source/include/linux/fs.h#L2022 .
+
+

@@ -34,6 +34,6 @@ Se recomienda el uso de una máquina virtual para la ejecución del código del 
 # Referencias 
 [1] “The Linux Kernel Module Programming Guide”. GitHub Pages. [En línea]. Disponible: https://sysprog21.github.io/lkmpg/ 
 
-[2] Linux kernel source code (v6.11). [En línea]. Disponible en: https://elixir.bootlin.com/linux/v6.11/source/include/linux/fs.h#L2022 .
+[2] Linux kernel source code (v6.11). [En línea]. Disponible: https://elixir.bootlin.com/linux/v6.11/source/include/linux/fs.h#L2022 .
 
 

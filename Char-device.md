@@ -21,7 +21,7 @@ Los componentes de la estructura del buffer son:
 Las operaciones de entrada y salida sobre un char device son gestionadas mediante la estructura `struct file_operations`, la cual define cómo responder a acciones como abrir, leer, escribir o cerrar el dispositivo, esta se muestra a continuación
 
 ```c
-static struct file operations fops = {
+static struct file_operations fops = {
  .open = dev_open,
  .release = dev_release,
  .read = dev_read,

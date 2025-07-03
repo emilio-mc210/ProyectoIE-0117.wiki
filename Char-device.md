@@ -16,7 +16,7 @@ Los componentes de la estructura del buffer son:
 * `lock`: variable de tipo spinlock_t que se utiliza como mecanismo de sincronización para proteger el acceso concurrente al buffer. 
 
 ## Operaciones en el Dispositivo 
-Las operaciones de entrada y salida sobre un char devide son gestionadas mediante la estructura `struct file_operations`, la cual define cómo responder a acciones como abrir, leer, escribir o cerrar el dispositivo. 
+Las operaciones de entrada y salida sobre un char devide son gestionadas mediante la estructura `struct file_operations`, la cual define cómo responder a acciones como abrir, leer, escribir o cerrar el dispositivo, esta se muestra a continuación
 
 ```c
 static struct file operations fops = {
@@ -28,7 +28,24 @@ static struct file operations fops = {
 ```
 Cada campo de la estructura apunta a una función implementada por el módulo, se invoca automaticamente cuando el usuario realiza una operación equivalente sobre el archivo. Entonces, con esta estructura, el sistema sabe como responder a llamadas como `open()`, `read()`, `write()` y `close()`.
 ### Apertura del dispositivo
+La función `dev_open()` se ejcuta cuando un proceso abre el dispositivo. Registra alguna información util que incluye el número mayor y menor del dispositivo.
+
+### Cierre del dispositivo
+La función `dev_release()`se llama cuando un proceso busca cerrar el char device. Similar a la función anteriror registra informacion sobre el cierre del dispositivo. 
+
+###Lectura 
+La función `dev_read()` permite leer los mensajes almacenados en el buffer circular. Dentro de esta función se explican dos modos de lectura; el modo estándar que se da cuando el usuario ejecuta `./cli-r` y muestra al usuario todas las entradas dentro del buffer  y el modo LAST, que muestra solo la entrada más reciente. 
+
+La lectura utiliza funciones como `copy_to_user()` para transferir los datos desde el kernel hacia el espacio de usuario. El contenido del buffer se almacena temporalemten en memoria con `kmalloc` y se libera una vez que finaliza la operación.
+
+### Escritura en el buffer
+Para escribir un mensaje dentro del buffer se implementa la función `dev_write()`. Para asegurarse de que el mensaje sea válido asegurándose que el tamaño del mensaje debe ser mayor que 0 y menor o igual al macro `ENTRY_SIZE`.
+
+Si la entrada es válida, se copia desde el espacio de usuario con `copy_from_user()` y se almacena dinamicamente en el buffer. Si el buffer alcanzó su tamaño máximo, se elimina la entrada más antigua y se sobreescribe.
+
+### Liempieza del buffer
+Este proceso se define en la función `clear_chardev()` y se llama dentro de `dev_write()` cuando se detecta el comando **CLEAR**. Esta se asegura de liberar la memoria que ocupaban las entradas dentro del buffer reinicia los indices de `head` y `tail`  y pone el contador en cero. 
 ## Limpieza del Dispositivo
-Cuando se busca eliminar el módulo del kernel, se llama a la funcion `cleanup_chardev()`, la cual libera toda la memoria dinámica utilizada por el buffer, destruye la entrada de dispotivio `/dev/`, se elimia la clase del sistema y se desregistra el número mayor que se había asignado en un inicio. 
+Cuando se busca eliminar el módulo del kernel, se llama a la función `cleanup_chardev()`, la cual libera toda la memoria dinámica utilizada por el buffer, destruye la entrada de dispotivio `/dev/`, se elimia la clase del sistema y se desregistra el número mayor que se había asignado en un inicio. 
 
 

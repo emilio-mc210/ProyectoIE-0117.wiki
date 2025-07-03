@@ -64,7 +64,7 @@ Leyendo dispositivo:
 usr@usr-VirtualBox:~/ProyectoIE-0117$ ./cli -h
 USAGE:
   cli [OPTION] [message] ...
-  Prueba de CLI v0.1
+  Programa de userspace v1.0
 
 ARGUMENTS:
   [message]	El mensaje a escribir en el buffer

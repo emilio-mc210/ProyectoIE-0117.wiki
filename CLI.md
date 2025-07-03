@@ -14,7 +14,7 @@ Para poder descargarlo y más información: [vrg](https://github.com/rdentato/vr
 
 El código `cli.c` es un programa de userspace que permite interacciones entre el char device creado con el módulo del kernel y el usuario. Es muy útil porque se evita el uso de comandos como `cat` y `echo` junto a operadores de redirección.
 
-Además, se da el uso de las funciones `open()`,`read()`,`write()`y`close()` que son llamadas del sistema e interactuan directamente con el kernel. En este caso funcionan para realizar acciones con el char device y se definen en el código que crea el dispositivo (`chardev.c`) como se muestra a continuación:
+Además, se da el uso de las funciones `open()`,`read()`,`write()`y`close()` que son llamadas del sistema e interactúan directamente con el kernel. En este caso funcionan para realizar acciones con el char device y se definen en el código que crea el dispositivo (`chardev.c`) como se muestra a continuación:
 
 ```c
 ssize_t dev_read(struct file *filep, char *buffer, size_t len, loff_t *offset);

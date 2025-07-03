@@ -67,7 +67,7 @@ USAGE:
   Programa de userspace v1.0
 
 ARGUMENTS:
-  [message]	El mensaje a escribir en el buffer
+  [message]	The string to write on the char device
 
 OPTION:
   -h       	Desplegar ayuda

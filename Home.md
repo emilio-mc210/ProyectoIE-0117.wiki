@@ -32,8 +32,8 @@ Asegúrese de remover el módulo correctamente para evitar efectos indeseados.
 Se recomienda el uso de una máquina virtual para la ejecución del código del repositorio. 
 
 # Referencias 
-[1] “The Linux Kernel Module Programming Guide”. GitHub Pages. [En línea]. Disponible: https://sysprog21.github.io/lkmpg/ 
+[1] Peter Jay Salzman, Michael Burian, Ori Pomerantz, "The Linux Kernel Module Programming Guide", 2021. [En línea]. Disponible: https://sysprog21.github.io/lkmpg/
 
 [2] Linux kernel source code (v6.11). [En línea]. Disponible: https://elixir.bootlin.com/linux/v6.11/source/include/linux/fs.h#L2022 .
 
-
+[3] Jonathan Corbet, Alessandro Rubini, Greg Kroah-Hartman, "Linux Device Drivers", 3rd Edition, 2005. [En línea]. Disponible: https://lwn.net/Kernel/LDD3/

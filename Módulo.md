@@ -16,4 +16,20 @@ Se utiliza el macro __init el cual le indica al compilador y al kernel que la fu
 
 
 ## Función de Limpieza 
+EStá función es llamada por el kernel automaticamente cunado el módulo es descargado del sistema. Utilizando el comando `rmmod`.Su propósito es liberar todos los recursos que fueron reservados durante la inicialización o ejecución del módulo, lo cual incluye desregistrar dispositivos, liberar memoria asignada y eliminar estructuras de datos. 
+
+```c
+static void __exit mymodule_exit(void) {
+    cleanup_chardev(); 
+}
+```
+
+Se usa el macro `__exit` para indicar que está dunción solo será utilizada durante la descarga del módulo. La función es de tipo void, por lo que no devuelve ningún valor al kernel. Se asume que las operaciones de limpieza no deberían fallar y en caso de errores internos, estos deben ser gestionados internamente o mediante mensajes de depuración `(printk)`, pero no propagados al sistema.
+
+##Registro del Módulo
+```c
+module_init(mymodule_init);
+module_exit(mymodule_exit);
+```
+
 

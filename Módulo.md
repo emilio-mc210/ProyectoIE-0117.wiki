@@ -19,7 +19,7 @@ Se usa el macro `__exit` para indicar que está dunción solo será utilizada du
 Los macros `module_init()` y `module_exit()` indican al kernel qué funciones deben de ejecutarse en los eventos de inicialización y limpieza respectivamente.
 
 ## Declaración de Licencia
-`MODULE_LICENSE("GPL")` Informa al kernel que el módulo se distribuye bajo la licencia **GPL (General Public License)**. Esto es necesario para que el kernel permita que el módulo acceda a ciertas interfaces internas, evitando marcarlo como "tainted", lo que puede limitar su funcionamiento y dificultar el soporte.
+`MODULE_LICENSE("GPL")` informa al kernel que el módulo se distribuye bajo la licencia **GPL (General Public License)**. Esto es necesario para que el kernel permita que el módulo acceda a ciertas interfaces internas, evitando marcarlo como "tainted", lo que puede limitar su funcionamiento y dificultar el soporte.
 
 Además, garantiza que el código del módulo cumpla con los principios de software libre y abierto compatibles con el kernel de Linux.
 
